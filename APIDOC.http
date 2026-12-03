@@ -1,0 +1,67 @@
+# api cal for creating a superuser
+###
+POST http://127.0.0.1:8000/signup/admin/
+Content-Type: application/json
+
+{
+    "username":"admin",
+    "email":"admin@gmail.com",
+    "password":"admin@123"
+}
+
+#api call for token
+###
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username":"admin",
+    "password":"admin@123"
+}
+
+#api call for listing movies
+###
+GET http://127.0.0.1:8000/movies/?limit=5&offset=5
+Accept: application/json
+Authorization: Token 43d928914d6d3c8b377a9f12c999e49305161d73
+
+
+#api call for creating a movie
+###
+POST http://127.0.0.1:8000/movies/
+Content-Type: application/json
+Authorization: Token 43d928914d6d3c8b377a9f12c999e49305161d73
+
+{
+   "title":"kgf",
+  "year":"2018",
+  "run_time":"172",
+  "rating":8,
+  "director":"prasand neel"
+}
+
+#api call fro get a movie
+###
+GET http://127.0.0.1:8000/movie/1/
+Accept: application/json
+Authorization: Token 43d928914d6d3c8b377a9f12c999e49305161d73
+
+#api call fro get a movie
+###
+PUT http://127.0.0.1:8000/movie/1/
+Content-Type: application/json
+Authorization: Token 43d928914d6d3c8b377a9f12c999e49305161d73
+
+{
+    "title":"kgf",
+  "year":"2018",
+  "run_time":"172",
+  "rating":8,
+  "director":"Prasand Neel"
+}
+
+#api call fro get a movie
+###
+DELETE  http://127.0.0.1:8000/movie/1/
+Accept: application/json
+Authorization: Token 43d928914d6d3c8b377a9f12c999e49305161d73
